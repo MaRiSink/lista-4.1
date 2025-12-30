@@ -1,0 +1,123 @@
+----Zadanie 1
+
+SELECT
+id_gry, ROUND(AVG(ocena), 4) AS [srednia_ocena]
+FROM oceny
+GROUP BY id_gry;
+
+
+
+
+
+
+----Zadanie 2
+
+SELECT
+id_gry, 
+ROUND(AVG(ocena), 4) AS [srednia_ocena]
+FROM oceny
+WHERE stan = "posiada" OR stan = "sprzedal"
+GROUP BY id_gry;
+
+
+
+
+
+
+
+----Zadanie 3 
+
+SELECT
+COUNT(imie)
+FROM gracze
+WHERE imie IN ("Borys", "Kajetan", "Maria", "Mieszko", "Piotr")
+GROUP BY imie;
+
+
+
+
+
+
+
+----Zadanie 4
+
+SELECT Round(Avg(wiek),4) AS Wyr1,
+nazwisko
+FROM gracze
+WHERE nazwisko LIKE "*ski"
+GROUP BY gracze.nazwisko;
+
+
+
+
+
+
+
+
+----Zadanie 5
+
+SELECT
+AVG(wiek) AS [srednia],
+imie
+FROM gracze 
+WHERE wiek > 11 AND wiek < 21
+GROUP BY imie;
+
+
+
+
+
+
+
+
+----Zadanie 6
+
+SELECT
+id_gry,
+ROUND(AVG(ocena), 2)
+FROM oceny
+WHERE id_gry IN 
+       (
+        SELECT
+        id_gry
+        FROM gry
+        WHERE kategoria = "imprezowa")
+GROUP BY id_gry;
+
+
+
+
+
+
+----Zadanie 7
+SELECT
+    nazwisko
+FROM
+    (
+        SELECT
+        nazwisko,
+        COUNT(nazwisko) AS ilosc
+        FROM gracze
+        GROUP BY nazwisko)
+
+ WHERE ilosc = (
+                SELECT
+                MAX(ilosc)
+                FROM
+                 (
+                   SELECT
+                   nazwisko,
+                   COUNT(nazwisko) AS ilosc
+                   FROM gracze
+                   GROUP BY nazwisko
+                 )
+               );
+    
+
+
+
+
+
+
+
+----Zadanie 8 ---nie zrobione
